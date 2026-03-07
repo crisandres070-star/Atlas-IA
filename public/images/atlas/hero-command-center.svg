@@ -1,0 +1,87 @@
+<svg width="1600" height="1100" viewBox="0 0 1600 1100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hero-bg" x1="180" y1="80" x2="1380" y2="1020" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D1628" />
+      <stop offset="1" stop-color="#050B16" />
+    </linearGradient>
+    <linearGradient id="hero-shell" x1="220" y1="120" x2="1370" y2="840" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18243D" />
+      <stop offset="1" stop-color="#0A1120" />
+    </linearGradient>
+    <linearGradient id="hero-screen" x1="260" y1="156" x2="1320" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A1221" />
+      <stop offset="1" stop-color="#070D17" />
+    </linearGradient>
+    <linearGradient id="hero-accent" x1="540" y1="310" x2="1180" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" stop-opacity="0.22" />
+      <stop offset="0.52" stop-color="#60A5FA" stop-opacity="0.14" />
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0.16" />
+    </linearGradient>
+    <linearGradient id="hero-base" x1="240" y1="840" x2="1360" y2="940" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2A3448" />
+      <stop offset="1" stop-color="#101725" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1100" rx="48" fill="#040814" />
+  <rect width="1600" height="1100" rx="48" fill="url(#hero-bg)" />
+  <ellipse cx="800" cy="958" rx="460" ry="64" fill="#02050C" fill-opacity="0.72" />
+
+  <rect x="218" y="118" width="1164" height="708" rx="38" fill="url(#hero-shell)" stroke="#E2E8F0" stroke-opacity="0.08" stroke-width="2" />
+  <rect x="258" y="156" width="1084" height="628" rx="26" fill="url(#hero-screen)" />
+  <rect x="258" y="156" width="1084" height="628" rx="26" stroke="#E2E8F0" stroke-opacity="0.05" stroke-width="2" />
+  <rect x="258" y="156" width="1084" height="60" rx="26" fill="#0F1729" />
+  <circle cx="302" cy="186" r="6" fill="#E2E8F0" fill-opacity="0.34" />
+  <circle cx="324" cy="186" r="6" fill="#E2E8F0" fill-opacity="0.18" />
+  <circle cx="346" cy="186" r="6" fill="#E2E8F0" fill-opacity="0.12" />
+  <rect x="390" y="174" width="390" height="24" rx="12" fill="#E2E8F0" fill-opacity="0.06" />
+  <rect x="1210" y="172" width="88" height="28" rx="14" fill="#22D3EE" fill-opacity="0.14" stroke="#22D3EE" stroke-opacity="0.28" />
+
+  <rect x="292" y="248" width="182" height="500" rx="24" fill="#0D1526" stroke="#E2E8F0" stroke-opacity="0.05" />
+  <rect x="322" y="286" width="88" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.10" />
+  <rect x="322" y="328" width="122" height="40" rx="18" fill="#22D3EE" fill-opacity="0.14" stroke="#22D3EE" stroke-opacity="0.24" />
+  <rect x="322" y="390" width="106" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.10" />
+  <rect x="322" y="426" width="118" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.10" />
+  <rect x="322" y="462" width="84" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.10" />
+  <rect x="322" y="498" width="98" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.10" />
+  <rect x="322" y="640" width="118" height="44" rx="18" fill="#E2E8F0" fill-opacity="0.05" />
+
+  <rect x="506" y="248" width="458" height="240" rx="28" fill="#0D1526" stroke="#E2E8F0" stroke-opacity="0.05" />
+  <rect x="540" y="286" width="128" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.10" />
+  <rect x="540" y="324" width="252" height="54" rx="22" fill="#E2E8F0" fill-opacity="0.05" />
+  <rect x="540" y="398" width="164" height="40" rx="20" fill="#22D3EE" fill-opacity="0.14" stroke="#22D3EE" stroke-opacity="0.24" />
+  <rect x="792" y="286" width="138" height="168" rx="22" fill="url(#hero-accent)" />
+  <rect x="792" y="286" width="138" height="168" rx="22" stroke="#E2E8F0" stroke-opacity="0.06" />
+  <rect x="822" y="318" width="78" height="10" rx="5" fill="#E2E8F0" fill-opacity="0.14" />
+  <rect x="822" y="344" width="64" height="56" rx="18" fill="#0D1526" fill-opacity="0.55" />
+
+  <rect x="994" y="248" width="314" height="240" rx="28" fill="#0D1526" stroke="#E2E8F0" stroke-opacity="0.05" />
+  <rect x="1028" y="286" width="118" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.10" />
+  <rect x="1030" y="324" width="110" height="110" rx="55" stroke="#E2E8F0" stroke-opacity="0.08" stroke-width="16" />
+  <path d="M1085 269C1152 269 1207 324 1207 391" stroke="#22D3EE" stroke-opacity="0.7" stroke-width="16" stroke-linecap="round" />
+  <rect x="1178" y="328" width="98" height="14" rx="7" fill="#E2E8F0" fill-opacity="0.10" />
+  <rect x="1178" y="360" width="80" height="36" rx="18" fill="#60A5FA" fill-opacity="0.14" />
+
+  <rect x="506" y="518" width="802" height="230" rx="28" fill="#0D1526" stroke="#E2E8F0" stroke-opacity="0.05" />
+  <rect x="540" y="554" width="132" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.10" />
+  <path d="M564 688H1248" stroke="#E2E8F0" stroke-opacity="0.06" />
+  <path d="M564 644H1248" stroke="#E2E8F0" stroke-opacity="0.05" />
+  <path d="M564 600H1248" stroke="#E2E8F0" stroke-opacity="0.05" />
+  <path d="M564 700V578" stroke="#E2E8F0" stroke-opacity="0.08" />
+  <path d="M652 700V578" stroke="#E2E8F0" stroke-opacity="0.04" />
+  <path d="M740 700V578" stroke="#E2E8F0" stroke-opacity="0.04" />
+  <path d="M828 700V578" stroke="#E2E8F0" stroke-opacity="0.04" />
+  <path d="M916 700V578" stroke="#E2E8F0" stroke-opacity="0.04" />
+  <path d="M1004 700V578" stroke="#E2E8F0" stroke-opacity="0.04" />
+  <path d="M1092 700V578" stroke="#E2E8F0" stroke-opacity="0.04" />
+  <path d="M1180 700V578" stroke="#E2E8F0" stroke-opacity="0.04" />
+  <path d="M568 676L650 648L734 654L812 608L902 626L990 590L1082 612L1242 560" stroke="#22D3EE" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M568 676L650 648L734 654L812 608L902 626L990 590L1082 612L1242 560" stroke="#E0F2FE" stroke-opacity="0.14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="812" cy="608" r="8" fill="#60A5FA" />
+  <circle cx="990" cy="590" r="8" fill="#A78BFA" />
+  <circle cx="1242" cy="560" r="8" fill="#22D3EE" />
+
+  <path d="M182 840H1418L1290 926H310L182 840Z" fill="url(#hero-base)" stroke="#E2E8F0" stroke-opacity="0.08" stroke-width="2" />
+  <path d="M314 882H1286" stroke="#E2E8F0" stroke-opacity="0.05" />
+  <rect x="724" y="858" width="152" height="16" rx="8" fill="#E2E8F0" fill-opacity="0.10" />
+</svg>

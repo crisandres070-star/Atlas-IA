@@ -1,0 +1,23 @@
+<svg width="760" height="560" viewBox="0 0 760 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="services-bg" x1="44" y1="34" x2="710" y2="526" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101A2D" />
+      <stop offset="1" stop-color="#07101C" />
+    </linearGradient>
+  </defs>
+  <rect width="760" height="560" rx="40" fill="#030814" />
+  <rect x="46" y="34" width="668" height="492" rx="30" fill="url(#services-bg)" stroke="#E2E8F0" stroke-opacity="0.08" stroke-width="2" />
+  <rect x="82" y="90" width="280" height="152" rx="24" fill="#0A1220" stroke="#E2E8F0" stroke-opacity="0.05" />
+  <rect x="390" y="90" width="288" height="152" rx="24" fill="#0A1220" stroke="#E2E8F0" stroke-opacity="0.05" />
+  <rect x="82" y="268" width="596" height="214" rx="24" fill="#0A1220" stroke="#E2E8F0" stroke-opacity="0.05" />
+  <rect x="112" y="120" width="98" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.10" />
+  <rect x="112" y="154" width="212" height="44" rx="18" fill="#E2E8F0" fill-opacity="0.05" />
+  <rect x="420" y="120" width="112" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.10" />
+  <rect x="420" y="154" width="220" height="18" rx="9" fill="#22D3EE" fill-opacity="0.14" />
+  <rect x="420" y="188" width="194" height="18" rx="9" fill="#A78BFA" fill-opacity="0.12" />
+  <rect x="114" y="304" width="110" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.10" />
+  <path d="M116 438L180 394L250 406L330 352L426 368L528 320L644 296" stroke="#22D3EE" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M116 438L180 394L250 406L330 352L426 368L528 320L644 296" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="330" cy="352" r="8" fill="#60A5FA" />
+  <circle cx="644" cy="296" r="8" fill="#A78BFA" />
+</svg>
