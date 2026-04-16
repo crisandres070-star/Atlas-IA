@@ -1,149 +1,188 @@
 "use client";
 
-import type { FormEvent } from "react";
-import { ArrowRight } from "lucide-react";
+import emailjs from "emailjs-com";
+import { Loader2, Mail, MessageCircle } from "lucide-react";
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import toast from "react-hot-toast";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 
-import { SectionHeading } from "@/app/components/site/SectionHeading";
-import { contactMethods } from "@/app/components/site/site-data";
+import { Reveal } from "@/app/components/site/Reveal";
+import { contactEmail, whatsappDisplay, whatsappUrl } from "@/app/components/site/site-data";
+
+const contactSchema = z.object({
+    name: z.string().min(2, "Ingresa tu nombre"),
+    email: z.string().email("Ingresa un email valido"),
+    company: z.string().optional(),
+    service: z.string().min(1, "Selecciona un servicio"),
+    message: z.string().min(12, "Cuéntanos un poco más sobre el proyecto"),
+});
+
+type ContactFormValues = z.infer<typeof contactSchema>;
+
+const serviceOptions = [
+    "Desarrollo web",
+    "Automatizacion con IA",
+    "Software personalizado",
+    "SaaS",
+    "Otro",
+];
 
 export function ContactSection() {
-    const [submitted, setSubmitted] = useState(false);
+    const [isSending, setIsSending] = useState(false);
+    const {
+        register,
+        reset,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<ContactFormValues>({
+        resolver: zodResolver(contactSchema),
+        mode: "onChange",
+        defaultValues: {
+            name: "",
+            email: "",
+            company: "",
+            service: "",
+            message: "",
+        },
+    });
 
-    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        event.currentTarget.reset();
-        setSubmitted(true);
+    const onSubmit = async (data: ContactFormValues) => {
+        const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+        const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+        const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+        if (!serviceId || !templateId || !publicKey) {
+            toast.error("Configura las variables de EmailJS en .env.local");
+            return;
+        }
+
+        setIsSending(true);
+
+        try {
+            await emailjs.send(
+                serviceId,
+                templateId,
+                {
+                    from_name: data.name,
+                    from_email: data.email,
+                    company: data.company ?? "",
+                    service: data.service,
+                    message: data.message,
+                },
+                publicKey
+            );
+
+            toast.success("Mensaje enviado. Te responderemos pronto.");
+            reset();
+        } catch {
+            toast.error("No se pudo enviar el mensaje. Intenta nuevamente.");
+        } finally {
+            setIsSending(false);
+        }
     };
 
     return (
-        <section id="contacto" className="scroll-mt-28 px-6 py-28 sm:py-32">
-            <div className="mx-auto max-w-7xl">
-                <SectionHeading
-                    eyebrow="Contacto"
-                    title="Hablemos de la web, automatización o software que tu empresa necesita"
-                    description="Deja tus datos y prepara una conversación enfocada en objetivos, alcance y propuesta tecnológica."
-                />
+        <section id="contacto" className="atlas-section scroll-mt-28 pt-4">
+            <div className="atlas-container">
+                <Reveal>
+                    <h2 className="atlas-heading text-3xl font-semibold sm:text-4xl">Hablemos de tu proyecto</h2>
+                    <p className="mt-3 max-w-2xl text-sm leading-7 text-white/72 sm:text-base">
+                        Cuentanos tu objetivo y contexto. Te orientamos, evaluamos el alcance y te proponemos una
+                        ruta de trabajo concreta.
+                    </p>
+                </Reveal>
 
-                <div className="grid gap-6 lg:grid-cols-[0.88fr_1.12fr]">
-                    <div className="space-y-5">
-                        {contactMethods.map((method) => {
-                            const Icon = method.icon;
-                            const content = (
-                                <article className="atlas-card rounded-[30px] p-6 transition duration-500 hover:-translate-y-1.5 hover:border-white/18">
-                                    <div className="atlas-brand-icon flex h-12 w-12 items-center justify-center rounded-2xl">
-                                        <Icon className="h-5 w-5" />
-                                    </div>
-                                    <p className="mt-5 text-sm uppercase tracking-[0.28em] text-slate-500">
-                                        {method.label}
-                                    </p>
-                                    <p className="mt-3 font-display text-[1.65rem] font-semibold text-white sm:text-2xl">
-                                        {method.value}
-                                    </p>
-                                    <p className="mt-3 text-sm leading-7 text-slate-400">{method.note}</p>
-                                </article>
-                            );
+                <div className="mt-8 grid gap-4 lg:grid-cols-[0.38fr_0.62fr]">
+                    <Reveal>
+                        <div className="space-y-3">
+                            <a href={`mailto:${contactEmail}`} className="glass-card block rounded-2xl border p-5">
+                                <Mail className="h-4 w-4 text-[#6C63FF]" />
+                                <p className="mt-3 text-sm text-white/70">Email</p>
+                                <p className="mt-1 font-medium">{contactEmail}</p>
+                            </a>
+                            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="glass-card block rounded-2xl border p-5">
+                                <MessageCircle className="h-4 w-4 text-[#6C63FF]" />
+                                <p className="mt-3 text-sm text-white/70">WhatsApp</p>
+                                <p className="mt-1 font-medium">{whatsappDisplay}</p>
+                            </a>
 
-                            if (!method.href) {
-                                return <div key={method.label}>{content}</div>;
-                            }
-
-                            return (
-                                <a
-                                    key={method.label}
-                                    href={method.href}
-                                    target={method.external ? "_blank" : undefined}
-                                    rel={method.external ? "noreferrer" : undefined}
-                                    className="block"
-                                >
-                                    {content}
-                                </a>
-                            );
-                        })}
-
-                        <div className="rounded-[28px] border border-white/10 bg-white/5 p-6 text-sm leading-7 text-slate-300">
-                            Primera respuesta enfocada en alcance, tiempos y mejor alternativa
-                            técnica para tu proyecto.
+                            <article className="glass-card rounded-2xl border p-5">
+                                <p className="text-sm font-medium text-white">Que pasa cuando nos escribes</p>
+                                <ul className="mt-3 space-y-2 text-sm leading-6 text-white/70">
+                                    <li>1. Revisamos tu objetivo y contexto de negocio.</li>
+                                    <li>2. Te recomendamos el enfoque tecnico mas conveniente.</li>
+                                    <li>3. Definimos alcance inicial y siguientes pasos.</li>
+                                </ul>
+                            </article>
                         </div>
-                    </div>
+                    </Reveal>
 
-                    <div className="atlas-panel rounded-[36px] p-7 sm:p-8">
-                        <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
-                            <div>
-                                <p className="text-sm uppercase tracking-[0.28em] text-slate-500">
-                                    Formulario
-                                </p>
-                                <h3 className="mt-2 font-display text-[1.65rem] font-medium text-white sm:text-2xl">
-                                    Solicita tu proyecto
-                                </h3>
-                            </div>
-                            <span className="atlas-brand-badge rounded-full px-2.5 py-1 text-[0.68rem] font-medium text-slate-100 sm:px-3 sm:text-xs">
-                                Preparado para integrar
-                            </span>
-                        </div>
-
-                        <form className="mt-8 grid gap-5" onSubmit={handleSubmit}>
-                            <div className="grid gap-5 sm:grid-cols-2">
-                                <label className="space-y-2">
-                                    <span className="text-sm font-medium text-slate-200">Nombre</span>
-                                    <input
-                                        className="contact-input"
-                                        type="text"
-                                        name="name"
-                                        placeholder="Tu nombre"
-                                        required
-                                    />
+                    <Reveal delay={0.06}>
+                        <form onSubmit={handleSubmit(onSubmit)} className="glass-card rounded-3xl border p-6 sm:p-7" noValidate>
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <label className="space-y-2 text-sm">
+                                    <span>Nombre</span>
+                                    <input className="contact-input" type="text" {...register("name")} aria-label="Nombre" />
+                                    {errors.name ? <p className="text-xs text-rose-300">{errors.name.message}</p> : null}
                                 </label>
 
-                                <label className="space-y-2">
-                                    <span className="text-sm font-medium text-slate-200">Correo</span>
-                                    <input
-                                        className="contact-input"
-                                        type="email"
-                                        name="email"
-                                        placeholder="tu@empresa.com"
-                                        required
-                                    />
+                                <label className="space-y-2 text-sm">
+                                    <span>Email</span>
+                                    <input className="contact-input" type="email" {...register("email")} aria-label="Email" />
+                                    {errors.email ? <p className="text-xs text-rose-300">{errors.email.message}</p> : null}
                                 </label>
                             </div>
 
-                            <label className="space-y-2">
-                                <span className="text-sm font-medium text-slate-200">Empresa</span>
-                                <input
-                                    className="contact-input"
-                                    type="text"
-                                    name="company"
-                                    placeholder="Nombre de tu empresa"
-                                />
-                            </label>
+                            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                                <label className="space-y-2 text-sm">
+                                    <span>Empresa (opcional)</span>
+                                    <input className="contact-input" type="text" {...register("company")} aria-label="Empresa" />
+                                </label>
 
-                            <label className="space-y-2">
-                                <span className="text-sm font-medium text-slate-200">Mensaje</span>
+                                <label className="space-y-2 text-sm">
+                                    <span>Servicio</span>
+                                    <select className="contact-input" {...register("service")} aria-label="Servicio">
+                                        <option value="">Selecciona un servicio</option>
+                                        {serviceOptions.map((option) => (
+                                            <option key={option} value={option}>
+                                                {option}
+                                            </option>
+                                        ))}
+                                    </select>
+                                    {errors.service ? <p className="text-xs text-rose-300">{errors.service.message}</p> : null}
+                                </label>
+                            </div>
+
+                            <label className="mt-4 block space-y-2 text-sm">
+                                <span>Mensaje</span>
                                 <textarea
                                     className="contact-input min-h-36 resize-none"
-                                    name="message"
-                                    placeholder="Cuéntanos qué necesitas, qué problema quieres resolver o qué tipo de proyecto quieres lanzar."
-                                    required
+                                    {...register("message")}
+                                    aria-label="Mensaje"
+                                    placeholder="Cuéntanos qué quieres construir y qué resultado esperas"
                                 />
+                                {errors.message ? <p className="text-xs text-rose-300">{errors.message.message}</p> : null}
                             </label>
 
-                            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                                <button
-                                    type="submit"
-                                    className="atlas-button-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[0.92rem] font-semibold transition hover:-translate-y-0.5 sm:px-6 sm:py-3.5 sm:text-sm"
-                                >
-                                    Enviar consulta
-                                    <ArrowRight className="h-4 w-4" />
-                                </button>
-
-                                <p className="max-w-md text-sm leading-7 text-slate-400">
-                                    {submitted
-                                        ? "Gracias. El formulario quedó listo como punto de contacto y puede conectarse después a email, CRM o backend."
-                                        : "Formulario visual listo para conectarse después a correo, CRM o automatización."}
-                                </p>
-                            </div>
+                            <button
+                                type="submit"
+                                disabled={isSending}
+                                className="button-primary mt-6 w-full px-5 py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+                                aria-label="Enviar formulario"
+                            >
+                                {isSending ? (
+                                    <>
+                                        <Loader2 className="h-4 w-4 animate-spin" />
+                                        Enviando...
+                                    </>
+                                ) : (
+                                    "Solicitar orientacion"
+                                )}
+                            </button>
                         </form>
-                    </div>
+                    </Reveal>
                 </div>
             </div>
         </section>

@@ -1,116 +1,115 @@
 import type { LucideIcon } from "lucide-react";
 import {
     Bot,
-    Cpu,
-    Globe2,
-    Layers3,
+    BrainCircuit,
+    Check,
+    Code2,
+    Compass,
+    Figma,
+    Globe,
+    Handshake,
     LayoutDashboard,
-    Mail,
-    MapPin,
-    MessageCircle,
-    PenTool,
+    Lightbulb,
+    LineChart,
+    MonitorSmartphone,
     Rocket,
-    Search,
+    ServerCog,
     ShieldCheck,
     Sparkles,
+    Target,
+    Workflow,
 } from "lucide-react";
-
-export type Accent = "cyan" | "blue" | "violet";
 
 export type NavItem = {
     label: string;
     href: string;
 };
 
-export type HeroPillar = {
+export type StatItem = {
     label: string;
-    progress: number;
+    value: number;
+    prefix?: string;
+    suffix?: string;
 };
 
-export type HeroMetric = {
-    value: string;
-    label: string;
-};
-
-export type Service = {
-    icon: LucideIcon;
+export type ServiceItem = {
     title: string;
     description: string;
-    tag: string;
-    accent: Accent;
-    points: string[];
-    note: string;
-    imageSrc: string;
-    imageAlt: string;
+    icon: LucideIcon;
+    hint: string;
 };
 
 export type PortfolioItem = {
     title: string;
-    description: string;
     category: string;
-    accent: Accent;
-    previewTitle: string;
-    previewTags: string[];
-    metrics: string[];
-    imageSrc: string;
-    imageAlt: string;
-};
-
-export type VisualAsset = {
-    src: string;
-    alt: string;
-};
-
-export type Brand = {
-    name: string;
-    tagline: string;
-    iconSrc: string;
-    iconAlt: string;
-    horizontalLogoSrc: string;
-    horizontalLogoAlt: string;
-    fullLogoSrc: string;
-    fullLogoAlt: string;
-    footerMotto: string;
-    footerDescription: string;
-};
-
-export const brand: Brand = {
-    name: "Atlas IA",
-    tagline: "Agencia de software, web e inteligencia artificial",
-    iconSrc: "/branding/atlas-ia-icon.png",
-    iconAlt: "Icono Atlas IA",
-    horizontalLogoSrc: "/branding/atlas-ia-logo-horizontal.png",
-    horizontalLogoAlt: "Logo horizontal Atlas IA",
-    fullLogoSrc: "/branding/atlas-ia-logo-full.png",
-    fullLogoAlt: "Logo completo Atlas IA",
-    footerMotto: "Moderniza tu negocio.",
-    footerDescription:
-        "Creamos activos digitales de alto nivel para empresas y emprendedores que quieren vender mejor, automatizar procesos y escalar con tecnología.",
+    description: string;
+    objective: string;
+    solution: string;
+    approach: string;
+    result: string;
+    image: string;
+    tags: string[];
 };
 
 export type ProcessStep = {
-    icon: LucideIcon;
+    number: string;
     title: string;
     description: string;
+    icon: LucideIcon;
 };
 
-export type Highlight = {
-    icon: LucideIcon;
-    title: string;
-    description: string;
-};
-
-export type ContactMethod = {
-    icon: LucideIcon;
+export type StackItem = {
     label: string;
-    value: string;
-    note: string;
-    href?: string;
-    external?: boolean;
 };
+
+export type ValueItem = {
+    title: string;
+    description: string;
+    icon: LucideIcon;
+};
+
+export type Testimonial = {
+    name: string;
+    quote: string;
+    avatar: string;
+};
+
+export type PricingPlan = {
+    name: string;
+    monthly: string;
+    oneTime: string;
+    description: string;
+    highlighted?: boolean;
+    badge?: string;
+    features: string[];
+};
+
+export type FaqItem = {
+    question: string;
+    answer: string;
+};
+
+export type Brand = {
+    horizontalLogoSrc: string;
+    horizontalLogoAlt: string;
+    tagline: string;
+};
+
+export const country = "Chile";
+export const websiteUrl = "https://atlas-ia.vercel.app";
+export const contactEmail = "contacto@atlasia.cl";
+export const whatsappDisplay = "+56 9 5530 7960";
+export const whatsappRaw = "56955307960";
+export const brand: Brand = {
+    horizontalLogoSrc: "/branding/atlas-ia-logo-horizontal.png",
+    horizontalLogoAlt: "Logo Atlas IA",
+    tagline: "Agencia de desarrollo web, software e IA en Chile",
+};
+export const whatsappUrl = `https://wa.me/${whatsappRaw}?text=${encodeURIComponent(
+    "Hola Atlas IA, quiero cotizar un proyecto."
+)}`;
 
 export const navItems: NavItem[] = [
-    { label: "Inicio", href: "#inicio" },
     { label: "Servicios", href: "#servicios" },
     { label: "Portafolio", href: "#portafolio" },
     { label: "Proceso", href: "#proceso" },
@@ -118,215 +117,278 @@ export const navItems: NavItem[] = [
     { label: "Contacto", href: "#contacto" },
 ];
 
-export const heroTags = [
-    "Dirección visual de alto nivel",
-    "Arquitectura preparada para crecer",
-    "IA aplicada a negocio real",
+export const heroTech = ["Next.js", "React", "Node.js", "OpenAI", "Vercel", "Stripe"];
+
+export const stats: StatItem[] = [
+    { prefix: "+", value: 30, label: "proyectos" },
+    { value: 100, suffix: "%", label: "satisfaccion" },
+    { value: 3, label: "paises" },
+    { value: 5, label: "años experiencia" },
 ];
 
-export const heroPillars: HeroPillar[] = [
-    { label: "Experiencias web premium", progress: 92 },
-    { label: "Procesos automatizados con IA", progress: 84 },
-    { label: "Software personalizado escalable", progress: 88 },
-];
-
-export const heroMetrics: HeroMetric[] = [
-    { value: "Narrativa", label: "Jerarquía y propuesta de valor claras" },
-    { value: "Ingeniería", label: "Base moderna, limpia y profesional" },
-    { value: "Escala", label: "Preparado para crecer hacia software y SaaS" },
-];
-
-export const heroVisual: VisualAsset = {
-    src: "/images/atlas/hero-command-center.svg",
-    alt: "Mockup premium de dashboard y sistema tecnológico para Atlas IA",
-};
-
-export const ctaVisual: VisualAsset = {
-    src: "/images/atlas/cta-network.svg",
-    alt: "Visual tecnológico con nodos, datos y paneles para el cierre comercial de Atlas IA",
-};
-
-export const services: Service[] = [
+export const services: ServiceItem[] = [
     {
-        icon: Globe2,
-        title: "Desarrollo Web",
+        title: "Automatizacion de procesos",
         description:
-            "Páginas web modernas, rápidas y profesionales para marcas, negocios y empresas.",
-        tag: "Presencia digital premium",
-        accent: "cyan",
-        points: [
-            "Narrativa clara para vender con confianza.",
-            "Experiencia visual sólida en desktop y mobile.",
-            "Base técnica lista para SEO, analítica y evolución.",
-        ],
-        note: "Ideal para marcas, empresas y servicios que necesitan verse a otro nivel.",
-        imageSrc: "/images/atlas/service-web.svg",
-        imageAlt: "Mockup visual de una interfaz web premium para desarrollo web",
+            "Optimizamos tareas repetitivas y flujos operativos para reducir trabajo manual, ahorrar tiempo y mejorar la eficiencia del negocio.",
+        icon: Workflow,
+        hint: "Eficiencia operativa",
     },
     {
+        title: "Integracion de inteligencia artificial",
+        description:
+            "Incorporamos herramientas de IA en procesos, atencion, analisis y operacion para transformar tareas complejas en soluciones mas rapidas y utiles.",
         icon: Bot,
-        title: "Automatización con IA",
-        description:
-            "Soluciones inteligentes para optimizar tareas, mejorar procesos y aumentar productividad.",
-        tag: "Operación más eficiente",
-        accent: "blue",
-        points: [
-            "Reducción de trabajo manual y tiempos operativos.",
-            "Flujos conectados entre formularios, CRM y canales de contacto.",
-            "Automatización enfocada en ahorro, orden y conversión.",
-        ],
-        note: "Pensado para empresas que quieren operar mejor sin sumar fricción.",
-        imageSrc: "/images/atlas/service-automation.svg",
-        imageAlt: "Visual de automatización inteligente con nodos y flujos conectados",
+        hint: "IA aplicada al negocio",
     },
     {
+        title: "Desarrollo web profesional",
+        description:
+            "Creamos sitios web modernos, rapidos y bien estructurados para marcas y empresas que necesitan presencia digital seria y orientada a resultados.",
+        icon: Globe,
+        hint: "Presencia digital solida",
+    },
+    {
+        title: "Software a medida",
+        description:
+            "Desarrollamos sistemas personalizados segun la necesidad de cada cliente, adaptados a su operacion, equipo y objetivos reales.",
+        icon: Code2,
+        hint: "Solucion personalizada",
+    },
+    {
+        title: "Soluciones SaaS",
+        description:
+            "Construimos productos digitales escalables listos para crecer, monetizar y evolucionar como una solucion tecnologica solida.",
         icon: LayoutDashboard,
-        title: "Software Personalizado",
-        description:
-            "Sistemas, dashboards y plataformas diseñadas a medida según las necesidades de tu negocio.",
-        tag: "Arquitectura a medida",
-        accent: "violet",
-        points: [
-            "Paneles, sistemas internos y herramientas de gestión.",
-            "Lógica alineada a procesos reales del negocio.",
-            "Arquitectura clara para mantener, ampliar e integrar.",
-        ],
-        note: "Para operaciones que necesitan una solución propia, no una plantilla genérica.",
-        imageSrc: "/images/atlas/service-software.svg",
-        imageAlt: "Dashboard visual para software personalizado y sistemas empresariales",
-    },
-    {
-        icon: Rocket,
-        title: "Desarrollo SaaS",
-        description:
-            "Construimos productos digitales escalables orientados a suscripción, automatización y crecimiento.",
-        tag: "Producto listo para crecer",
-        accent: "cyan",
-        points: [
-            "Diseño de producto con criterio comercial y técnico.",
-            "Módulos listos para evolucionar por etapas.",
-            "Base pensada para escalabilidad, métricas y recurrencia.",
-        ],
-        note: "Una base seria para lanzar, validar y escalar futuros productos digitales.",
-        imageSrc: "/images/atlas/service-saas.svg",
-        imageAlt: "Interfaz analítica para un producto SaaS escalable",
+        hint: "Producto digital escalable",
     },
 ];
 
-export const portfolioItems: PortfolioItem[] = [
+export const portfolio: PortfolioItem[] = [
     {
-        title: "Web Startup Moderna",
+        title: "Dashboard de monitoreo de piscinas",
+        category: "Monitoreo operacional",
         description:
-            "Landing orientada a conversión para presentar un producto digital con narrativa clara, visual poderosa y llamados a la acción precisos.",
-        category: "Landing / Startup",
-        accent: "cyan",
-        previewTitle: "Lanzamiento de producto con foco comercial",
-        previewTags: ["Hero de alto impacto", "Sección de valor", "CTA orientado a leads"],
-        metrics: ["UI premium", "Performance", "Conversión"],
-        imageSrc: "/images/atlas/portfolio-startup.svg",
-        imageAlt: "Mockup de landing startup moderna con diseño tecnológico",
+            "Sistema visual para monitorear multiples piscinas con datos operativos consolidados y lectura clara para el equipo tecnico.",
+        objective: "Reducir trabajo manual y mejorar visibilidad operativa.",
+        solution: "Dashboard para visualizar datos de varias piscinas y exportarlos en formato ordenado.",
+        approach: "Automatizacion de lectura y consolidacion de datos para apoyar operacion y control.",
+        result: "Solucion aplicada para seguimiento tecnico y exportacion estructurada.",
+        image: "/images/atlas/cases/piscinas-cover.png",
+        tags: ["Dashboard", "Operacion", "Excel"],
     },
     {
-        title: "Web Corporativa Profesional",
+        title: "Control de acceso vehicular",
+        category: "Sistema interno",
         description:
-            "Sitio institucional para transmitir confianza, estructura, servicios y propuesta de valor de una empresa seria y consolidada.",
-        category: "Corporativo",
-        accent: "blue",
-        previewTitle: "Presencia digital sólida para empresas",
-        previewTags: ["Arquitectura limpia", "Branding consistente", "Secciones estratégicas"],
-        metrics: ["Confianza", "Jerarquía", "Escalabilidad"],
-        imageSrc: "/images/atlas/portfolio-corporate.svg",
-        imageAlt: "Mockup de web corporativa profesional para empresa de tecnología",
+            "Plataforma para registrar entrada y salida de vehiculos, validar informacion y mantener trazabilidad operativa por porteria.",
+        objective: "Ordenar el acceso vehicular y reducir errores manuales.",
+        solution: "Sistema interno con registro, validacion y control de movimientos.",
+        approach: "Digitalizacion de procesos criticos y mejora del control operativo.",
+        result: "Operacion mas ordenada con historial claro de movimientos.",
+        image: "/images/atlas/cases/acceso-vehicular-cover.png",
+        tags: ["Trazabilidad", "Control", "Registro"],
     },
     {
-        title: "Web para Servicios y Profesionales",
+        title: "Atlas Docs IA",
+        category: "IA documental",
         description:
-            "Diseño comercial pensado para captar consultas, mostrar experiencia y facilitar el contacto en negocios basados en servicios.",
-        category: "Servicios",
-        accent: "violet",
-        previewTitle: "Captación clara para venta de servicios",
-        previewTags: ["Oferta destacada", "Portafolio visual", "Contacto directo"],
-        metrics: ["Leads", "Claridad", "Posicionamiento"],
-        imageSrc: "/images/atlas/portfolio-services.svg",
-        imageAlt: "Mockup de web para servicios profesionales con foco comercial",
+            "Solucion orientada a analizar documentos y convertir informacion extensa en datos, alertas y contexto util para operacion.",
+        objective: "Acelerar revision documental y detectar informacion relevante con mas rapidez.",
+        solution: "Plataforma de lectura, analisis y extraccion de valor desde documentos.",
+        approach: "IA aplicada para transformar documentacion en informacion accionable.",
+        result: "Flujo documental mas agil y con mejor capacidad de analisis.",
+        image: "/images/atlas/cases/atlas-docs-cover.jpeg",
+        tags: ["IA", "Documentos", "Alertas"],
+    },
+    {
+        title: "Salud Alerta IA",
+        category: "Analitica y reporting",
+        description:
+            "Sistema para transformar datos en reportes visuales y señales operativas que faciliten seguimiento de riesgo y tendencias.",
+        objective: "Entregar lectura clara y util para monitoreo de contexto.",
+        solution: "Dashboard y reporting con indicadores, visualizacion y salida en reportes.",
+        approach: "Visualizacion estrategica y automatizacion de reportes.",
+        result: "Informacion operativa mas clara para seguimiento y analisis.",
+        image: "/images/atlas/cases/salud-alerta-cover.png",
+        tags: ["Indicadores", "Riesgo", "Reportes"],
+    },
+    {
+        title: "Finanzas IA",
+        category: "Plataforma digital",
+        description:
+            "App para ordenar informacion financiera personal, visualizar metricas y apoyar decisiones con una experiencia moderna.",
+        objective: "Dar claridad, organizacion y apoyo inteligente al usuario.",
+        solution: "Plataforma con modulos, visualizacion y herramientas orientadas a orden financiero.",
+        approach: "Producto digital escalable con foco en experiencia y utilidad real.",
+        result: "Base de producto lista para evolucionar por etapas.",
+        image: "/images/atlas/cases/finanzas-ia-cover.jpeg",
+        tags: ["Finanzas", "UX", "Escalable"],
     },
 ];
 
 export const processSteps: ProcessStep[] = [
     {
-        icon: Search,
-        title: "Análisis del proyecto",
-        description:
-            "Entendemos tus objetivos, tu negocio y la solución que necesitas.",
+        number: "01",
+        title: "Discovery",
+        description: "Levantamos objetivos, contexto comercial y prioridades reales del proyecto.",
+        icon: Compass,
     },
     {
-        icon: PenTool,
-        title: "Diseño y desarrollo",
-        description:
-            "Creamos una propuesta visual y desarrollamos una solución moderna y funcional.",
+        number: "02",
+        title: "Diseno UI/UX",
+        description: "Definimos estructura y experiencia para comunicar mejor y facilitar acciones clave.",
+        icon: Figma,
     },
     {
-        icon: ShieldCheck,
-        title: "Optimización y pruebas",
-        description:
-            "Revisamos rendimiento, experiencia de usuario y detalles clave del proyecto.",
+        number: "03",
+        title: "Desarrollo",
+        description: "Implementamos con buena base tecnica, integraciones necesarias y foco en operacion.",
+        icon: ServerCog,
     },
     {
-        icon: Rocket,
+        number: "04",
         title: "Lanzamiento",
-        description:
-            "Entregamos una solución lista para ser presentada, usada y escalada.",
+        description: "Publicamos, medimos y proponemos mejoras para la siguiente etapa de crecimiento.",
+        icon: Rocket,
     },
 ];
 
-export const highlights: Highlight[] = [
+export const stack: StackItem[] = [
+    { label: "React" },
+    { label: "Next.js" },
+    { label: "Node.js" },
+    { label: "Python" },
+    { label: "OpenAI" },
+    { label: "Supabase" },
+    { label: "Vercel" },
+    { label: "Tailwind" },
+    { label: "Figma" },
+    { label: "n8n" },
+];
+
+export const values: ValueItem[] = [
     {
-        icon: Sparkles,
-        title: "Innovación",
-        description:
-            "Aplicamos diseño, desarrollo e inteligencia artificial con criterio estratégico y una ejecución cuidada.",
+        title: "Negocio primero",
+        description: "No partimos por lo visual: partimos por el problema y el objetivo comercial.",
+        icon: Target,
     },
     {
-        icon: Layers3,
-        title: "Escalabilidad",
-        description:
-            "Pensamos en estructuras limpias que permitan crecer desde una web comercial hasta plataformas y SaaS.",
+        title: "Base escalable",
+        description: "Construimos arquitectura y procesos para crecer sin rehacer cada etapa.",
+        icon: LineChart,
     },
     {
-        icon: Cpu,
-        title: "Soluciones reales",
-        description:
-            "Construimos herramientas enfocadas en negocio, ventas, automatización y mejora operativa.",
+        title: "Ejecucion acompanada",
+        description: "Trabajamos contigo en decisiones clave, desde la definicion hasta la salida a produccion.",
+        icon: ShieldCheck,
     },
 ];
 
-export const contactEmail = "contacto@atlasia.cl";
-export const whatsappNumber = "56955307960";
-export const whatsappDisplay = "+56 9 5530 7960";
-export const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Hola Atlas IA, quiero cotizar un proyecto."
-)}`;
+export const testimonials: Testimonial[] = [
+    {
+        name: "Camila R.",
+        quote:
+            "Se noto orden desde el primer avance. El resultado final nos dio una base digital clara y facil de usar.",
+        avatar: "https://i.pravatar.cc/240?img=45",
+    },
+    {
+        name: "Felipe M.",
+        quote:
+            "Trabajar con Atlas IA fue directo y profesional. Entendieron rapido la necesidad operativa y la resolvieron bien.",
+        avatar: "https://i.pravatar.cc/240?img=12",
+    },
+    {
+        name: "Sofia A.",
+        quote:
+            "Nos gusto la combinacion entre criterio tecnico y comunicacion clara. Todo el proceso se sintio serio y ordenado.",
+        avatar: "https://i.pravatar.cc/240?img=33",
+    },
+];
 
-export const contactMethods: ContactMethod[] = [
+export const pricingPlans: PricingPlan[] = [
     {
-        icon: Mail,
-        label: "Correo",
-        value: contactEmail,
-        note: "Respuesta profesional para consultas comerciales y proyectos.",
-        href: `mailto:${contactEmail}`,
+        name: "Inicio Digital",
+        monthly: "Desde $350.000 CLP",
+        oneTime: "Desde $350.000 CLP",
+        description: "Ideal para marcas, emprendimientos o negocios que necesitan una presencia profesional y una base digital solida.",
+        features: [
+            "Landing page o sitio informativo",
+            "Diseno moderno y responsive",
+            "Seccion de servicios y contacto",
+            "Optimizacion base",
+            "Base lista para crecer",
+        ],
     },
     {
-        icon: MessageCircle,
-        label: "WhatsApp",
-        value: whatsappDisplay,
-        note: "Canal directo para cotizaciones y primeras reuniones.",
-        href: whatsappUrl,
-        external: true,
+        name: "Automatizacion y Negocio",
+        monthly: "Desde $800.000 CLP",
+        oneTime: "Desde $800.000 CLP",
+        description: "Pensado para empresas o negocios que necesitan mejorar procesos, captar mejor y operar con mas eficiencia.",
+        highlighted: true,
+        badge: "Mas solicitado",
+        features: [
+            "Web profesional o sistema inicial",
+            "Automatizacion de tareas clave",
+            "Integracion de formularios o flujos",
+            "Estructura escalable",
+            "Enfoque practico para operacion",
+        ],
     },
     {
-        icon: MapPin,
-        label: "Ubicación",
-        value: "Chile",
-        note: "Atención remota para empresas, marcas y emprendedores.",
+        name: "Solucion a Medida",
+        monthly: "Cotizacion personalizada",
+        oneTime: "Cotizacion personalizada",
+        description: "Para empresas que necesitan software, automatizacion avanzada o una solucion digital disenada segun su operacion.",
+        features: [
+            "Desarrollo personalizado",
+            "Integracion segun necesidad",
+            "Arquitectura escalable",
+            "Enfoque estrategico y tecnico",
+            "Propuesta segun alcance del proyecto",
+        ],
     },
+];
+
+export const faqs: FaqItem[] = [
+    {
+        question: "Cuanto tarda un proyecto?",
+        answer:
+            "Depende del alcance. Una landing puede tomar entre 1 y 2 semanas, y una web completa entre 3 y 6 semanas.",
+    },
+    {
+        question: "Trabajan con empresas fuera de Chile?",
+        answer:
+            "Si. Trabajamos remoto con equipos en Chile, Latam y otros mercados de habla hispana.",
+    },
+    {
+        question: "Que pasa despues del lanzamiento?",
+        answer:
+            "Ofrecemos soporte, mejoras continuas y evolucion del producto segun metricas y objetivos.",
+    },
+    {
+        question: "Pueden integrar IA en procesos existentes?",
+        answer:
+            "Si. Analizamos tu operacion y diseñamos automatizaciones que conectan herramientas ya usadas por tu equipo.",
+    },
+    {
+        question: "Incluyen SEO y performance?",
+        answer:
+            "Todos los proyectos incluyen buenas practicas tecnicas de SEO, rendimiento y accesibilidad desde el inicio.",
+    },
+    {
+        question: "Como se inicia el trabajo?",
+        answer:
+            "Partimos con una reunion breve para entender objetivos, revisar alcance y proponerte una ruta de trabajo clara.",
+    },
+];
+
+export const ctaHighlights = [
+    { label: "Desarrollo web", icon: MonitorSmartphone },
+    { label: "Automatizacion IA", icon: Workflow },
+    { label: "Software a medida", icon: BrainCircuit },
+    { label: "Enfoque comercial", icon: Lightbulb },
+    { label: "Acompanamiento", icon: Sparkles },
+    { label: "Cobertura remota", icon: Handshake },
+    { label: "Tecnologia moderna", icon: Check },
 ];
