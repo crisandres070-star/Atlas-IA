@@ -1,5 +1,5 @@
-import { PageSections } from "@/app/components/site/PageSections";
+﻿import { AtlasHomePage } from "@/app/components/atlas-home/AtlasHomePage";
 
 export default function Page() {
-    return <PageSections />;
+    return <AtlasHomePage />;
 }

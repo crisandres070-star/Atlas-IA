@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-    --atlas-bg: #0a0a0b;
+    --atlas-bg: #060608;
     --atlas-surface: rgba(255, 255, 255, 0.04);
     --atlas-surface-strong: rgba(255, 255, 255, 0.08);
     --atlas-border: #ffffff10;
@@ -29,34 +29,40 @@ html {
 body {
     margin: 0;
     min-height: 100vh;
-    background: var(--atlas-bg);
+    background-color: #060608;
+    background-image:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-attachment: fixed;
     color: var(--atlas-text);
     font-family: var(--font-dm-sans), sans-serif;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 42px 42px;
-    pointer-events: none;
-    z-index: -2;
-    opacity: 0.5;
-    mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
+@media (pointer: fine) {
+    body {
+        cursor: none;
+    }
+
+    a,
+    button,
+    [role="button"],
+    input,
+    select,
+    textarea {
+        cursor: none;
+    }
 }
 
-body::after {
-    content: "";
+.bg-glow {
     position: fixed;
     inset: 0;
+    z-index: 0;
     pointer-events: none;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 0.8px, transparent 0.8px);
-    background-size: 20px 20px;
-    opacity: 0.24;
-    z-index: -1;
+    background:
+        radial-gradient(ellipse 80% 50% at 20% 60%, #6c63ff1a 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 85% 20%, #00d4ff12 0%, transparent 65%);
+    animation: glowShift 18s ease-in-out infinite;
 }
 
 ::selection {
@@ -78,11 +84,11 @@ textarea {
     width: 100%;
     max-width: 1200px;
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: 1.25rem;
 }
 
 .atlas-section {
-    padding-block: 5.5rem;
+    padding-block: 4rem;
 }
 
 .atlas-heading {
@@ -167,9 +173,80 @@ textarea {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(580px circle at var(--x, 50%) var(--y, 20%), rgba(255, 255, 255, 0.13), transparent 45%);
-    opacity: 0.75;
+    background: radial-gradient(580px circle at var(--spot-x, 50%) var(--spot-y, 18%), rgba(255, 255, 255, 0.14), transparent 45%);
+    opacity: 0.55;
     pointer-events: none;
+}
+
+.hero-gradient-text {
+    background: linear-gradient(90deg, #6c63ff, #00d4ff, #ff63a5, #6c63ff);
+    background-size: 300%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 4s linear infinite;
+}
+
+.aurora-blob {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+    will-change: transform;
+}
+
+.aurora-blob-1 {
+    left: -220px;
+    top: -220px;
+    background: #6c63ff;
+    animation: auroraOne 8s ease-in-out infinite;
+}
+
+.aurora-blob-2 {
+    right: -220px;
+    bottom: -240px;
+    background: #00d4ff;
+    animation: auroraTwo 12s ease-in-out infinite;
+}
+
+.aurora-blob-3 {
+    left: 50%;
+    top: 20%;
+    transform: translateX(-50%);
+    background: #ff63a5;
+    animation: auroraThree 10s ease-in-out infinite;
+}
+
+.custom-cursor-dot,
+.custom-cursor-ring {
+    pointer-events: none;
+    position: fixed;
+    z-index: 9998;
+}
+
+.custom-cursor-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #6c63ff;
+}
+
+.custom-cursor-ring {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid rgba(108, 99, 255, 0.5);
+    opacity: 0.4;
+    transition: width 180ms ease, height 180ms ease, opacity 180ms ease, mix-blend-mode 180ms ease;
+}
+
+.custom-cursor-ring.cursor-ring-active {
+    width: 60px;
+    height: 60px;
+    opacity: 0.8;
+    mix-blend-mode: difference;
 }
 
 .marquee-track {
@@ -204,6 +281,18 @@ textarea {
     color: rgba(255, 255, 255, 0.45);
 }
 
+.contact-input option {
+    background: #0f0f12;
+    color: #fff;
+}
+
+select.contact-input {
+    appearance: none;
+    background-color: rgba(15, 15, 18, 0.95);
+    color: #fff;
+    cursor: pointer;
+}
+
 @keyframes marquee {
     from {
         transform: translateX(0);
@@ -230,12 +319,331 @@ textarea {
     }
 }
 
+@keyframes gradientShift {
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 300% 50%;
+    }
+}
+
+@keyframes auroraOne {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(90px, 40px) scale(1.1);
+    }
+}
+
+@keyframes auroraTwo {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(-110px, -70px) scale(1.15);
+    }
+}
+
+@keyframes auroraThree {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(80px) scale(1.12);
+    }
+}
+
 @media (min-width: 640px) {
     .atlas-container {
-        padding-inline: 1.25rem;
+        padding-inline: 1.5rem;
     }
 
     .atlas-section {
-        padding-block: 6.2rem;
+        padding-block: 5.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .atlas-container {
+        padding-inline: 2rem;
+    }
+
+    .atlas-section {
+        padding-block: 6.5rem;
+    }
+}
+
+.typewriter-caret {
+    border-right: 1px solid rgba(108, 99, 255, 0.9);
+    animation: blink-caret 0.8s step-end infinite;
+    padding-right: 3px;
+}
+
+.service-spotlight-card {
+    position: relative;
+    overflow: hidden;
+    background-image:
+        radial-gradient(600px circle at var(--mx, -200px) var(--my, -200px), rgba(108, 99, 255, 0.09), transparent 40%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+}
+
+.service-spotlight-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(circle at var(--mxp, 50%) var(--myp, 50%), rgba(108, 99, 255, 0.7), transparent 45%);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 160ms ease;
+    pointer-events: none;
+}
+
+.service-spotlight-card:hover::after {
+    opacity: 1;
+}
+
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.pricing-shimmer {
+    border: 2px solid transparent;
+    background:
+        linear-gradient(#1a1a2e, #1a1a2e) padding-box,
+        conic-gradient(from var(--angle), #6c63ff, #00d4ff, #ff63a5, #6c63ff) border-box;
+    animation: rotate-border 3s linear infinite;
+}
+
+@keyframes rotate-border {
+    to {
+        --angle: 360deg;
+    }
+}
+
+@keyframes pulse-step {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.floating-card {
+    transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+.floating-card-1 {
+    animation: float1 6s ease-in-out infinite;
+}
+
+.floating-card-2 {
+    animation: float2 8s ease-in-out infinite 1s;
+}
+
+.floating-card-3 {
+    animation: float3 7s ease-in-out infinite 2s;
+}
+
+.floating-card:hover {
+    animation-play-state: paused;
+    transform: translateY(-8px);
+    box-shadow: 0 24px 60px -34px rgba(108, 99, 255, 0.75);
+}
+
+.stat-particle {
+    position: absolute;
+    bottom: 14%;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(108, 99, 255, 0.8);
+    animation-name: stat-rise;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes float1 {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes float2 {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes float3 {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes stat-rise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-60px) scale(0.3);
+        opacity: 0;
+    }
+}
+
+.button-primary,
+.button-ghost,
+.ripple-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.button-primary::after,
+.button-ghost::after,
+.ripple-btn::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(255, 255, 255, 0.35);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.button-primary:active::after,
+.button-ghost:active::after,
+.ripple-btn:active::after {
+    transform: translate(-50%, -50%) scale(14);
+    opacity: 1;
+    transition: transform 360ms ease, opacity 360ms ease;
+}
+
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: #6c63ff;
+    transform: translateX(-50%);
+    transition: width 220ms ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.section-transitioning main {
+    animation: sectionFade 300ms ease;
+}
+
+.social-icon {
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.social-icon:hover {
+    transform: rotate(360deg) scale(1.12);
+    box-shadow: 0 0 18px rgba(108, 99, 255, 0.5);
+}
+
+.status-dot,
+.status-dot-ping {
+    animation: status-color-shift 3s linear infinite;
+}
+
+@keyframes sectionFade {
+    from {
+        opacity: 0.2;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes status-color-shift {
+
+    0%,
+    50% {
+        background: #34d399;
+    }
+
+    100% {
+        background: #6c63ff;
+    }
+}
+
+@keyframes glowShift {
+    0% {
+        opacity: 1;
+        transform: scale(1) translate(0px, 0px);
+    }
+
+    33% {
+        opacity: 0.8;
+        transform: scale(1.05) translate(15px, -10px);
+    }
+
+    66% {
+        opacity: 0.9;
+        transform: scale(0.97) translate(-10px, 12px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translate(0px, 0px);
     }
 }

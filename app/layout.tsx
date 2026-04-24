@@ -15,7 +15,10 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "Atlas IA | Agencia de desarrollo web, software e IA en Chile",
+  title: {
+    default: "Atlas IA | Agencia de desarrollo web, software e IA en Chile",
+    template: "%s | Atlas IA",
+  },
   description:
     "Atlas IA es una agencia tech en Chile especializada en desarrollo web, software a medida y automatizaciones con inteligencia artificial.",
   applicationName: "Atlas IA",
@@ -36,16 +39,26 @@ export const metadata: Metadata = {
     title: "Atlas IA | Desarrollo web, software e IA",
     description:
       "Creamos páginas web profesionales, automatizaciones con IA y software a medida para empresas en Chile.",
+    images: [
+      {
+        url: "/branding/atlas-ia-logo-horizontal.png",
+        alt: "Atlas IA - Desarrollo web, software e IA",
+      },
+    ],
     locale: "es_CL",
     type: "website",
     url: "https://atlas-ia.vercel.app",
     siteName: "Atlas IA",
+  },
+  alternates: {
+    canonical: "https://atlas-ia.vercel.app",
   },
   twitter: {
     card: "summary_large_image",
     title: "Atlas IA | Desarrollo web, software e IA",
     description:
       "Creamos páginas web profesionales, automatizaciones con IA y software a medida para empresas en Chile.",
+    images: ["/branding/atlas-ia-logo-horizontal.png"],
   },
 };
 
